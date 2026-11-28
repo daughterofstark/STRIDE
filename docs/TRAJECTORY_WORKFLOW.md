@@ -64,6 +64,43 @@ STRIDE. Its exact file hash is recorded in the provenance plan.
 
 ## Outputs and integrity checks
 
+New outputs distinguish the Python interpreter version from the mechanism
+package version. Execution, resume, export and summary manifests carry their
+own `stage_provenance` runtime/code records; the original run provenance is
+retained during resume. These additions do not rewrite completed old bundles
+or retrospectively identify unrecorded historical stages.
+
+## Reports from completed bundles
+
+```bash
+stride report --dataset stride-dataset --run-effects run-effects --output report
+```
+
+This reads stored values, validates the used artifact hashes and identities,
+and writes `report.html`, four PNG plots and a hash/runtime manifest into a
+new directory. No refitting occurs. Original trajectory paths need not exist,
+so older completed bundles can be reported after relocation. The current
+report contract requires residue and configured-group profile rows with
+`chain:coordinate` item identities. Highest-rho rows are descriptive examples
+selected after inspection. Missing or altered inputs fail instead of being
+silently dropped. The report is not an independent historical-archive audit.
+
+## Snapshot POVME source and the current environment
+
+```bash
+stride archive-environment --povme-source /path/to/POVME_2 --output povme-environment.zip
+```
+
+Choose the directory containing both the launcher and the imported `povme`
+source package. The snapshot records file hashes and current installed package
+versions without executing POVME. It excludes caches, credential filenames and
+trajectory formats, refuses symlinks, oversized files and obvious embedded
+secrets, and never overwrites an existing archive. Review all listed exclusions
+and the archive before sharing. The scan is not a security guarantee. This is
+a source/current-interpreter snapshot, not a historical environment recovery,
+OS dependency archive or complete Conda solver lock. Record any separate
+Conda/OS/toolchain provenance as well.
+
 `stride run` writes a transactional output directory. It contains aligned
 coordinates, the POVME input and points, POVME logs and volume table, one
 `item_effects.csv` per run, `workflow_provenance.json`, and

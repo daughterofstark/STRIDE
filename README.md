@@ -103,6 +103,20 @@ release fixture and the opt-in integration check are in
 The complete public input and output contract is in
 [`docs/TRAJECTORY_WORKFLOW.md`](docs/TRAJECTORY_WORKFLOW.md).
 
+## Completed reports and environment snapshots
+
+For a portable view of a completed single-system analysis:
+
+```bash
+stride report --dataset stride-dataset --run-effects run-effects --output report
+```
+
+The report validates its source hashes, plots stored values without refitting,
+and records its own runtime. It works without the original trajectories.
+`stride archive-environment --povme-source /path/to/POVME_2 --output povme-environment.zip`
+captures a reviewed source tree and the current package versions. Exclusions
+and limitations are listed in its manifest; it is not a complete environment lock.
+
 ## Magnitude aggregation and rho
 
 For support `R` and run `k`, STRIDE standardizes item effects by one pooled field

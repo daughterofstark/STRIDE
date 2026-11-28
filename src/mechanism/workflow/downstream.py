@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .provenance import sha256
+from .provenance import runtime_record, sha256
 from .schema import WorkflowConfig
 
 
@@ -223,6 +223,7 @@ def export_downstream_layout(
         manifest = {
             "manifest_version": 2,
             "purpose": "stride_to_stride_downstream_level_1_export",
+            "stage_provenance": {"stage": "export", "runtime": runtime_record()},
             "dataset_id": dataset_id,
             "coordinate_map_path": str(config.downstream_export.coordinate_map),
             "coordinate_map_sha256": sha256(config.downstream_export.coordinate_map),

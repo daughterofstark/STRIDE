@@ -5,8 +5,10 @@ from __future__ import annotations
 import argparse
 
 from .downstream import DownstreamExportError, export_downstream_layout
+from .environment import archive_environment
 from .executor import WorkflowExecutionError, execute_workflow, resume_workflow
 from .provenance import build_manifest, write_manifest
+from .report import build_report
 from .schema import WorkflowConfigError, load_workflow_config
 from .summary import WorkflowSummaryError, summarize_to_downstream_dataset
 from .validation import validate_workflow_config
@@ -18,6 +20,13 @@ def _parser() -> argparse.ArgumentParser:
         description="Validate and record explicit STRIDE trajectory-workflow inputs.",
     )
     commands = parser.add_subparsers(dest="command", required=True)
+    report = commands.add_parser("report", help="Render a completed single-system bundle without refitting")
+    report.add_argument("--dataset", required=True, help="Completed stride-dataset directory")
+    report.add_argument("--run-effects", required=True, help="Completed run-effects directory")
+    report.add_argument("--output", required=True, help="New report directory")
+    archive = commands.add_parser("archive-environment", help="Snapshot declared POVME source and current environment")
+    archive.add_argument("--povme-source", required=True, help="Directory containing the launcher and imported POVME source")
+    archive.add_argument("--output", required=True, help="New ZIP file outside the source tree")
     for command in ("validate", "plan", "run", "resume", "export-downstream", "summarize"):
         subparser = commands.add_parser(command)
         subparser.add_argument("--config", required=True, help="Path to a workflow YAML file")
@@ -40,6 +49,17 @@ def _parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
+    if args.command in {"report", "archive-environment"}:
+        try:
+            if args.command == "report":
+                path = build_report(args.dataset, args.run_effects, args.output)
+            else:
+                path = archive_environment(args.povme_source, args.output)
+        except (ValueError, OSError, KeyError, TypeError) as exc:
+            print(f"{args.command.upper()} ERROR: {exc}")
+            return 1
+        print(path)
+        return 0
     try:
         config = load_workflow_config(args.config)
     except WorkflowConfigError as exc:

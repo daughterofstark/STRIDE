@@ -411,6 +411,8 @@ def test_resume_reuses_complete_runs_and_rebuilds_only_incomplete_run(tmp_path):
     assert sha256(destination / "runs" / "run_1" / "item_effects.csv") == first_effects_hash
     summary = json.loads((destination / "workflow_execution.json").read_text())
     assert summary["resumed_run_ids"] == ["run_1"]
+    assert summary["stage_provenance"]["stage"] == "resume"
+    assert summary["stage_provenance"]["reused_run_ids"] == ["run_1"]
     assert (destination / "runs" / "run_2" / "item_effects.csv").is_file()
     assert (destination / "interrupted_runs" / "run_2.1" / "povme_output.txt").is_file()
 

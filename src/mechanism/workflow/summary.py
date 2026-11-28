@@ -19,7 +19,7 @@ from .downstream import (
     export_downstream_layout,
     validate_execution_bundle,
 )
-from .provenance import sha256
+from .provenance import runtime_record, sha256
 from .schema import WorkflowConfig
 
 
@@ -124,6 +124,7 @@ def summarize_to_downstream_dataset(
         manifest = {
             "manifest_version": 2,
             "purpose": "trajectory_to_replicate_aware_stride_dataset",
+            "stage_provenance": {"stage": "summarize", "runtime": runtime_record()},
             "dataset_id": config.downstream_export.dataset_id,
             "workflow_config_sha256": sha256(config.source_path),
             "workflow_execution_sha256": sha256(effects_root / "workflow_execution.json"),

@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import platform
 import subprocess
+import sys
 from importlib import metadata
 from pathlib import Path
 from typing import Any
@@ -35,6 +37,26 @@ def _version(package: str) -> str | None:
         return metadata.version(package)
     except metadata.PackageNotFoundError:
         return None
+
+
+def runtime_record(*, repo_root: Path | None = None) -> dict[str, Any]:
+    """Describe the interpreter, installed packages and code at this stage."""
+
+    root = repo_root or Path(__file__).resolve().parents[3]
+    return {
+        "python": platform.python_version(),
+        "python_full_version": sys.version,
+        "python_executable": sys.executable,
+        "mechanism_package_version": _version("mechanism"),
+        "mechanism_commit": _git_value(root, "rev-parse", "HEAD"),
+        "mechanism_git_status": _git_value(root, "status", "--porcelain"),
+        "packages": {name: _version(name) for name in (
+            "MDAnalysis", "numpy", "pandas", "scipy", "matplotlib", "PyYAML",
+        )},
+        "workflow_source_sha256": {
+            path.name: sha256(path) for path in sorted(Path(__file__).parent.glob("*.py"))
+        },
+    }
 
 
 def build_manifest(
@@ -87,15 +109,7 @@ def build_manifest(
             "warnings": list(validation.warnings),
         },
         "files": dict(sorted(files.items())),
-        "runtime": {
-            "mechanism_commit": _git_value(root, "rev-parse", "HEAD"),
-            "mechanism_git_status": _git_value(root, "status", "--porcelain"),
-            "python": _version("mechanism"),
-            "MDAnalysis": _version("MDAnalysis"),
-            "numpy": _version("numpy"),
-            "scipy": _version("scipy"),
-            "PyYAML": _version("PyYAML"),
-        },
+        "runtime": runtime_record(repo_root=root),
     }
 
 

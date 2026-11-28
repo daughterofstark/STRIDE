@@ -21,7 +21,7 @@ from mechanism.statistics.bootstrap import attach_bootstrap_ci
 from mechanism.statistics.correlation import pearson_both
 from mechanism.statistics.neff import attach_effective_sample_size
 
-from .provenance import build_manifest, sha256, write_manifest
+from .provenance import build_manifest, runtime_record, sha256, write_manifest
 from .schema import RunInput, WorkflowConfig
 from .validation import validate_workflow_config
 
@@ -415,6 +415,7 @@ def _finalize_execution(
     completed: tuple[RunExecution, ...],
     *,
     resumed_run_ids: tuple[str, ...] = (),
+    stage: str = "execute",
 ) -> tuple[RunExecution, ...]:
     """Move complete staging output into place and write its final manifest."""
 
@@ -438,6 +439,13 @@ def _finalize_execution(
             "reference_time_mode_requested": config.pocket.reference_time_mode,
             "reference_drift_threshold_angstrom": config.pocket.reference_drift_threshold_angstrom,
             "resumed_run_ids": list(resumed_run_ids),
+            "stage_provenance": {
+                "stage": stage,
+                "runtime": runtime_record(),
+                "reused_run_ids": list(resumed_run_ids),
+                "original_provenance_sha256": sha256(destination / provenance_path.name),
+                "note": "Original provenance retained; this runtime describes final execution/resume only.",
+            },
             "runs": [
                 {
                     "id": result.run_id,
@@ -581,4 +589,5 @@ def resume_workflow(
         destination,
         ordered,
         resumed_run_ids=tuple(result.run_id for result in reused),
+        stage="resume",
     )
