@@ -1,0 +1,33 @@
+{
+  "example_files_sha256": {
+    "coordinates.csv": "c7d6b8555beb8ed55b37074d1bf550209f6882e6cf76e84b3524ccdbb942d7df",
+    "preset.yaml": "35f26ad3201fb8eb6e6582a5a02aa59dad0810c25a7f622882e846fb36ba3069",
+    "residue_identity.csv": "039ccbbe734d1ca3426ab43398096df1f881cd4bb27fd51c175519fe7c80312e"
+  },
+  "hierarchy_config_sha256": "9d4bfffdc5dc01792cba804937a350092f2c8db70063cd2fe2ededf7fb56b0d5",
+  "identity_members": [
+    {
+      "member": "DENV1_STRIDE_PILOT_COMPAT/run-effects/runs/1st_run/item_effects.csv",
+      "sha256": "17efb0f95994aa9afe1ee1312218dc65ad32cc4a27e9779f21dcc12215c8491a"
+    },
+    {
+      "member": "DENV1_STRIDE_PILOT_COMPAT/run-effects/runs/2nd_run/item_effects.csv",
+      "sha256": "b99927cdf96dd7e17d91c6753c20e33e6214f631a4325b70376b39c7cf3cdae9"
+    },
+    {
+      "member": "DENV1_STRIDE_PILOT_COMPAT/run-effects/runs/3rd_run/item_effects.csv",
+      "sha256": "ffb19c190123125ac02f96e92eaf45626ec283be3d589873c07291d90d9be96c"
+    }
+  ],
+  "limitations": [
+    "Project-supplied operational mapping, not an independent structural alignment.",
+    "No trajectories, effect values, or derived statistical results are included.",
+    "Pocket/group settings reproduce the recorded example, not calibrated defaults for arbitrary studies."
+  ],
+  "map_member": "DENV1_STRIDE_PILOT_COMPAT/DENV1_coordinate_map.csv",
+  "map_member_sha256": "a09fc2ca6783b4d653b3d38cb1e84420f156d3479fc243ad7196416fe525b268",
+  "normalization": "CSV line endings normalized to LF; mapping rows are unchanged. Identity keeps only file_resid and resname, identical in all three supplied runs.",
+  "purpose": "recorded_236_residue_denv1_example_inputs",
+  "review_archive_name": "DENV1_STRIDE_PILOT_REVIEW.zip",
+  "review_archive_sha256": "3ef4cbd16307afa249ed0e01fcb3cfdbe4cc70a5e80e76c36b25563dacc822d3"
+}

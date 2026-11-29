@@ -59,11 +59,13 @@ jobs:
           tests/test_workflow.py
           tests/test_workflow_reporting.py
           tests/test_pilot_preparation.py
+          tests/test_denv1_example.py
           tests/test_real_povme_integration.py
           examples/dengue_pocket/prepare_legacy_denv1_pilot.py
+          examples/dengue_pocket/prepare_denv1_example.py
           examples/synthetic_pocket_fixture/povme_stub.py
       - name: Test public workflow failure paths
-        run: pytest tests/test_workflow.py tests/test_workflow_reporting.py tests/test_pilot_preparation.py -q
+        run: pytest tests/test_workflow.py tests/test_workflow_reporting.py tests/test_pilot_preparation.py tests/test_denv1_example.py -q
       - name: Run the committed trajectory-to-summary fixture
         run: |
           fixture=examples/synthetic_pocket_fixture

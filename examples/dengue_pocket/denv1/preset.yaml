@@ -1,0 +1,40 @@
+# Input-preparation preset. prepare_denv1_example.py supplies run paths and
+# requires the alignment choice and actual saved-frame interval explicitly.
+workflow_version: 1
+project:
+  system_id: DENV1_NS2B_NS3_three_runs
+runs: []
+preprocessing:
+  protein_selection: protein
+  alignment_selection: backbone
+  alignment_reference: topology
+  alignment_mode: use_supplied_fitted_trajectory
+  residue_numbering: raw_gro
+  frame_stride: 20
+  frame_interval_ps: 10.0
+pocket:
+  method: povme
+  povme_executable: null
+  radius_angstrom: 14.0
+  grid_spacing_angstrom: 1.0
+  distance_cutoff_angstrom: 1.09
+  num_processors: 1
+  reference:
+    residues: ["NS3:51", "NS3:75", "NS3:135"]
+    selection: protein and resid 51 75 135
+    center_mode: mean_residue_com
+    time_mode: auto_drift
+    drift_threshold_angstrom: 1.5
+uncertainty:
+  bootstrap_method: circular
+  bootstrap_replicates: 1000
+  bootstrap_alpha: 0.05
+  bootstrap_seed: 42
+aggregation:
+  rho_star: 0.5
+  alpha: 0.05
+  coherence_threshold: 0.6
+hierarchy_config: hierarchy.yaml
+downstream_export:
+  dataset_id: DENV1
+  coordinate_map: coordinates.csv
