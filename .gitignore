@@ -33,3 +33,8 @@ env/
 *.edr
 *.cpt
 *.log
+
+# Regenerable component-report Markdown; maintained docs are README and GUIDE.
+/validation/artifacts/publication/*.md
+/validation/artifacts/publication/tables/*.md
+.ruff_cache/
